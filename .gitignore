@@ -33,3 +33,6 @@ scratch/
 automatizacion/compras.txt
 automatizacion/ventas.txt
 *.txt
+
+# Documentación externa
+Pixely express documentacion/
