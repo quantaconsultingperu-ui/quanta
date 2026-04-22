@@ -184,18 +184,30 @@ def limpiar_pestana_datos(svc, spreadsheet_id, nombre_pestana, fila_inicio=2):
     print(f"  Datos limpiados en '{nombre_pestana}' (filas {fila_inicio}+)")
 
 
-def escribir_datos(svc, spreadsheet_id, nombre_pestana, df, fila_inicio=2):
+def escribir_datos(svc, spreadsheet_id, nombre_pestana, df, fila_inicio=2, cols_numericas=None):
     """
     Escribe el DataFrame en la pestana indicada desde fila_inicio.
-    NO toca la fila 1 (headers SUNAT). Solo escribe valores, sin formulas.
+    Las columnas en cols_numericas (indices) se convierten a float para que Sheets no las tome como texto.
     """
     if df.empty:
         print(f"  [SKIP] Sin datos para '{nombre_pestana}'")
         return
 
+    if cols_numericas is None: cols_numericas = []
+
     valores = df.fillna('').values.tolist()
-    # Convertir numericos a string para evitar errores de tipo
-    valores_str = [[str(v) if not isinstance(v, str) else v for v in fila] for fila in valores]
+    valores_limpios = []
+    for fila in valores:
+        fila_limpia = []
+        for i, v in enumerate(fila):
+            val = str(v).strip()
+            if i in cols_numericas and val != '':
+                try:
+                    val = float(val.replace(',', ''))
+                except ValueError:
+                    pass
+            fila_limpia.append(val)
+        valores_limpios.append(fila_limpia)
 
     range_name = f"'{nombre_pestana}'!A{fila_inicio}"
 
@@ -203,7 +215,7 @@ def escribir_datos(svc, spreadsheet_id, nombre_pestana, df, fila_inicio=2):
         spreadsheetId=spreadsheet_id,
         range=range_name,
         valueInputOption='USER_ENTERED',
-        body={"values": valores_str}
+        body={"values": valores_limpios}
     ).execute()
     print(f"  Escritos {len(df)} registros en '{nombre_pestana}' desde fila {fila_inicio}")
 
@@ -298,14 +310,18 @@ def main():
     limpiar_pestana_datos(svc, spreadsheet_id, 'COMPRAS', fila_inicio=2)
     # Solo escribir columnas de datos (sin CUENTA/GLOSA/DESTINO que van al Preliminar)
     cols_compras = [c for c in df_compras.columns if c not in ('CUENTA', 'GLOSA', 'DESTINO')]
-    escribir_datos(svc, spreadsheet_id, 'COMPRAS', df_compras[cols_compras], fila_inicio=2)
-    # Aplicar totales a columnas de Compras (M, N, O, P, Q) correspondientes a bases e IGVs
-    aplicar_totales(svc, spreadsheet_id, 'COMPRAS', len(df_compras), ['M', 'N', 'O', 'P', 'Q'])
+    # En compras, los montos están de L(11) a V(21), y TipoCambio X(23)
+    escribir_datos(svc, spreadsheet_id, 'COMPRAS', df_compras[cols_compras], fila_inicio=2, cols_numericas=list(range(11, 22)) + [23])
+    # Aplicar totales a columnas de Compras L a V
+    aplicar_totales(svc, spreadsheet_id, 'COMPRAS', len(df_compras), ['L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V'])
 
     # VENTAS: pestana 'VENTAS', datos desde fila 2
     limpiar_pestana_datos(svc, spreadsheet_id, 'VENTAS', fila_inicio=2)
     cols_ventas = [c for c in df_ventas.columns if c not in ('CUENTA', 'GLOSA', 'DESTINO')]
-    escribir_datos(svc, spreadsheet_id, 'VENTAS', df_ventas[cols_ventas], fila_inicio=2)
+    # En ventas, los montos están de L(11) a X(23), y TipoCambio Z(25)
+    escribir_datos(svc, spreadsheet_id, 'VENTAS', df_ventas[cols_ventas], fila_inicio=2, cols_numericas=list(range(11, 24)) + [25])
+    # Aplicar totales a columnas de Ventas L a X
+    aplicar_totales(svc, spreadsheet_id, 'VENTAS', len(df_ventas), ['L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X'])
 
     # PRELIMINAR MENSUAL1: inyectar clasificacion IA
     # Ventas: columnas S-T desde fila 7
