@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Entornos virtuales
+venv/
+env/
+.env
+.venv/
+env.bak/
+venv.bak/
+
+# Variables de entorno y secretos
+.env
+.env.*
+token_drive.json
+credenciales_google.json
+*.json
+
+# Logs y bases de datos temporales
+*.log
+*.sqlite3
+*.db
+
+# Directorios de sistema
+.DS_Store
+Thumbs.db
+
+# Scratch / Temporal
+scratch/
+automatizacion/compras.txt
+automatizacion/ventas.txt
+*.txt

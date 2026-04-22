@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Invoice xmlns:udt="urn:un:unece:uncefact:data:draft:UnqualifiedDataTypesSchemaModule:2" xmlns:stat="urn:oasis:names:specification:ubl:schema:xsd:DocumentStatusCode-1.0" xmlns:qdt="urn:oasis:names:specification:ubl:schema:xsd:QualifiedDatatypes-2" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:ccts="urn:oasis:names:specification:ubl:schema:xsd:CoreComponentParameters-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">
+
+<ext:UBLExtensions xmlns=""><ext:UBLExtension>
+<ext:ExtensionContent><Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
+
+	<SignedInfo>
+	  <CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#WithComments"/>
+	  <SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha512"/>
+	  <Reference URI="">
+	    <Transforms>
+	      <Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+	      <Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#WithComments"/>
+	    </Transforms>
+	    <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+	    <DigestValue>TJRWA4PwMu7M2Px3vGxVEh4WlGU=</DigestValue>
+	  </Reference>
+	</SignedInfo>
+
+	<SignatureValue>
+	</SignatureValue>
+
+	<TSL>Cumple tsl</TSL>
+	<Expiracion>No ha expirado</Expiracion>
+	</Signature>
+	<Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
+<SignedInfo>
+  <CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#WithComments"/>
+  <SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha512"/>
+  <Reference URI="">
+    <Transforms>
+      <Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+      <Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#WithComments"/>
+    </Transforms>
+    <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+    <DigestValue>KX66Ds0JOK17/gQYEHkENK/dy2Q=</DigestValue>
+  </Reference>
+</SignedInfo>
+    <SignatureValue>BOfVoVBISsS1/VioZ1iZZOqnMYZUPBxkcprKfk9COnAy6DnZrpAYNhIvtlrouQwnIB6pFmbVoANjJqklpBnl9PR9D7oqvRmKj0PZYzQ2BruZ99SQEHGfZMxeFaIK9n4R5yROPAESPM0AQcuyYTVsgnYl2coSrrE6Ol+Bm1NKzoTNVYh3DGBUFxHjSSnOFGeEEh9sz9ZG05n6nYHH35Va+f9R8PvpTtmhF7U0ijdao5DRyH3c09pM9RoEw786G6Q0KwaQ53L1w/LA9m+pO+CR890QWlAQePXUH7lrvLfjqqDLQ2NfHc4Qubio4195jtR018Y8k0ACh3BRvwqYXJZPyg==</SignatureValue><KeyInfo><X509Data><X509Certificate>MIIFrjCCBJagAwIBAgIIf9Td7Evg0UswDQYJKoZIhvcNAQELBQAwRjEkMCIGA1UEAwwbTGxhbWEucGUgU0hBMjU2IFN0YW5kYXJkIENBMREwDwYDVQQKDAhMTEFNQS5QRTELMAkGA1UEBhMCUEUwHhcNMjQwODA5MTYxNTM5WhcNMjcwODA5MTYxNTAwWjCCAVQxKzApBgNVBAkMIkFWLiBHQVJDSUxBU08gREUgTEEgVkVHQSBOUk8uIDE0NzIxIjAgBgkqhkiG9w0BCQEWE3JtZXphZ0BzdW5hdC5nb2IucGUxQTA/BgNVBAMMOFNVUEVSSU5ULiBOQUMuIERFIEFEVUFOQVMgWSBERSBBRE1JTklTVFJBQ0lPTiBUUklCVVRBUklBMRwwGgYDVQQLDBNBR0VOVEUgQVVUT01BVElaQURPMS4wLAYDVQQLDCVWYWxpZGFkbyBwb3IgQUJDIElERU5USURBRCBESUdJVEFMIEVSMVQwUgYDVQQKDEtTVVBFUklOVEVOREVOQ0lBIE5BQ0lPTkFMIERFIEFEVUFOQVMgWSBERSBBRE1JTklTVFJBQ0lPTiBUUklCVVRBUklBIC0gU1VOQVQxDTALBgNVBAcMBExJTUExCzAJBgNVBAYTAlBFMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1apapJOwMj9tBpgKAgjRwIloUk+xwvQZxc0s/4yl4mDSrc/F/PKZ3QBmKb43fFwivqPUvsr68fQTfyLKM14B+xXwlbQ/yh3+87sMyulLhOPmtSOU0PE8Rw0PsmGVxf1L0HPAPc3Gvuhq4Z9Dx5ByED6s+VppDmncvctlJ/NrzYZCk9H91OinTTPVZrDtbmqnOYra8PaTRoCI9Fmndeo9Oo7esM7KVX9f53NEd/mNQqzAOrgSXthFuBZN7zOsGxJ4ZGrVzHSlCH/jFLgObEizHrqisgL1cxKj8QvbGLUjNtUuTvR5IY6hwRLCxbliTa84BN10E0jC7hhAnnuEIAFJiwIDAQABo4IBjjCCAYowDAYDVR0TAQH/BAIwADAfBgNVHSMEGDAWgBRdiFut62X7/mii5NlvPVdyou8rmTBnBggrBgEFBQcBAQRbMFkwNQYIKwYBBQUHMAKGKWh0dHA6Ly9jcnQubGxhbWEucGUvbGxhbWFwZXN0YW5kYXJkY2EuY2VyMCAGCCsGAQUFBzABhhRodHRwOi8vb2NzcC5sbGFtYS5wZTAeBgNVHREEFzAVgRNybWV6YWdAc3VuYXQuZ29iLnBlMEYGA1UdIAQ/MD0wOwYNKwYBBAGDl3cAAQADATAqMCgGCCsGAQUFBwIBFhxodHRwczovL2xsYW1hLnBlL3JlcG9zaXRvcnkvMB0GA1UdJQQWMBQGCCsGAQUFBwMCBggrBgEFBQcDBDA6BgNVHR8EMzAxMC+gLaArhilodHRwOi8vY3JsLmxsYW1hLnBlL2xsYW1hcGVzdGFuZGFyZGNhLmNybDAdBgNVHQ4EFgQUuRkPCyM25gAu5se9GraC/UO07X8wDgYDVR0PAQH/BAQDAgbAMA0GCSqGSIb3DQEBCwUAA4IBAQBC8+YM7moZ7bKYCS+VzJ8wzydSboWeNuAs2CfkhI8hRMQr1r5WZg8pDlroCslF/r6SjbkrjuDHcGKJTM2riGEjlOD4CLU9VjOP7Td6CIZyJRLaz63pZYOwE0H0weG/PvYpopDZzJ6AXYzZxwYkJ03/x/vwaCss9ZvmsEn2E1xtGbnMe9MEsg8oF0ul3uRn8Qy5gF37fM7YKuF/r4iBS5uSvBcA5J2FbI/PQls7OgICDyb3W16GeluaT9krY5wQxilJSpGVU++nv5NzmRHkquH3ic2It/KP6MZ9X2tfg6FhpF6JaUz7MSY+J0KnDDcfJlhxgnkgoT5tV3Sr6z5PpQH6</X509Certificate><X509IssuerSerial><X509IssuerName>C=PE, O=LLAMA.PE, CN=Llama.pe SHA256 Standard CA</X509IssuerName><X509SerialNumber>9211231144834552139</X509SerialNumber></X509IssuerSerial></X509Data></KeyInfo><Proposito>Cumple proposito</Proposito><Revocacion>Cumple revocacion</Revocacion><TSL>Cumple tsl</TSL><Expiracion>No ha expirado</Expiracion></Signature></ext:ExtensionContent></ext:UBLExtension></ext:UBLExtensions>
+	
+	<cac:Transaccion>
+		<cbc:Nombre>Generaci&#243;n del Registro de Compras Electr&#243;nico (RCE)</cbc:Nombre>
+		<cbc:Operacion>2026-0200000001</cbc:Operacion>
+		<cbc:FechaTransaccion>16/02/2026 10:57:11</cbc:FechaTransaccion>
+	</cac:Transaccion>
+
+	<cac:Contribuyente>
+		<cbc:Ruc>20614222051</cbc:Ruc>
+		<cbc:RazonSocial> 
+			BICIMOTOS KENY S.A.C.
+		</cbc:RazonSocial>
+	</cac:Contribuyente>
+
+	<cac:DatosRegistro>
+		<cbc:Registro>Registro de Compras Electr&#243;nicas</cbc:Registro>
+		<cbc:Periodo>2026/01</cbc:Periodo>
+		<cbc:Anotacion>1 - Propuesta Aceptada</cbc:Anotacion>
+		<cbc:CantidadRegistros>20</cbc:CantidadRegistros>
+	</cac:DatosRegistro>
+
+	<cac:Control>
+		
+		<cac:Libro>
+			<cbc:Nombre>LE20614222051202601000804000111120</cbc:Nombre>
+			<cbc:Hash>
+				-
+			</cbc:Hash>
+		</cac:Libro>
+        <cac:DetalleResumenes>
+            <cbc:CantidadRegistrosRCE>20</cbc:CantidadRegistrosRCE>
+            <cbc:CantidadRegistrosRCENoDom>0</cbc:CantidadRegistrosRCENoDom>
+         </cac:DetalleResumenes>
+		<cac:DatosTotales>
+			<cbc:mtoBiGravadoDg>49,701.89</cbc:mtoBiGravadoDg>
+			<cbc:mtoIgvIpmDg>8,946.32</cbc:mtoIgvIpmDg>
+			<cbc:mtoBiGravadoDgng>0.00</cbc:mtoBiGravadoDgng>
+			<cbc:mtoIgvIpmDgng>0.00</cbc:mtoIgvIpmDgng>
+			<cbc:mtoBiGravadoDng>0.00</cbc:mtoBiGravadoDng>
+			<cbc:mtoIgvIpmDng>0.00</cbc:mtoIgvIpmDng>
+			<cbc:mtoValorAdqNg>67.75</cbc:mtoValorAdqNg>
+			<cbc:mtoISC>0.00</cbc:mtoISC>
+			<cbc:mtoICBPER>0.00</cbc:mtoICBPER>
+			<cbc:mtoOtrosTribCargos>0.00</cbc:mtoOtrosTribCargos>
+			<cbc:mtoTotalCP>58,715.96</cbc:mtoTotalCP>
+			<cbc:mtoIMB>0.00</cbc:mtoIMB>
+		</cac:DatosTotales>
+	</cac:Control>
+
+</Invoice>
